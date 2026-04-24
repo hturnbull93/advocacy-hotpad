@@ -1,0 +1,24 @@
+{
+  "name": "advocacy-hotpad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "add": "node scripts/add-link.js",
+    "build": "node scripts/build.js",
+    "dev": "npm run build && concurrently \"serve site -p 3000\" \"chokidar 'src/**' 'links.json' -c 'node scripts/build.js'\"",
+    "deploy": "npm run build && surge site ai-safety.surge.sh",
+    "cron:start": "pm2 start 'npm run deploy' --name advocacy-hotpad-deploy --cron '0 4 * * *' --no-autorestart && pm2 save",
+    "cron:stop": "pm2 delete advocacy-hotpad-deploy && pm2 save"
+  },
+  "dependencies": {
+    "inquirer": "^13.4.1",
+    "open-graph-scraper": "^6.11.0"
+  },
+  "devDependencies": {
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^9.0.0",
+    "serve": "^14.0.0",
+    "surge": "latest"
+  }
+}

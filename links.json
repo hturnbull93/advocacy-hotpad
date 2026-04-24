@@ -1,0 +1,79 @@
+{
+  "site": {
+    "title": "AI Safety Links",
+    "description": "Curated articles, videos and resources on AI safety.",
+    "url": "https://ai-safety.surge.sh"
+  },
+  "links": [
+    {
+      "id": "a3b4c5d6",
+      "url": "https://humanityvs.ai/#/journey",
+      "type": "website",
+      "dateAdded": "2026-04-08",
+      "fetched": {
+        "title": "Humanity VS AI - Protecting Our Future",
+        "description": null
+      },
+      "override": {
+        "title": null,
+        "description": "An interactive tool to work through reasons for and objections against superintelligent AI being a threat to humanity."
+      }
+    },
+    {
+      "id": "b2a1c3d4",
+      "url": "https://microcommit.io",
+      "type": "website",
+      "dateAdded": "2026-04-07",
+      "fetched": {
+        "title": "Microcommit",
+        "description": "We care about catastrophic risks from AI. Microcommit makes it easy to coordinate and tackle them together."
+      },
+      "override": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "f9e8d7c6",
+      "url": "https://controlai.com/",
+      "type": "website",
+      "dateAdded": "2026-04-07",
+      "fetched": {
+        "title": "ControlAI",
+        "description": "At ControlAI we are fighting to keep humanity in control."
+      },
+      "override": {
+        "title": null,
+        "description": null
+      }
+    },
+    {
+      "id": "e5f6a7b8",
+      "url": "https://ai-2027.com/",
+      "type": "website",
+      "dateAdded": "2026-04-07",
+      "fetched": {
+        "title": "AI 2027",
+        "description": null
+      },
+      "override": {
+        "title": null,
+        "description": "A detailed speculative scenario forecasting AI development through 2027, with two possible endings and technical deep-dives on alignment and capability progression."
+      }
+    },
+    {
+      "id": "c1a2b3d4",
+      "url": "https://alexandermullerakm.substack.com/p/why-do-people-believe-in-existential",
+      "type": "article",
+      "dateAdded": "2026-04-07",
+      "fetched": {
+        "title": "Why do People Believe in Existential Risks From AI?",
+        "description": null
+      },
+      "override": {
+        "title": null,
+        "description": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #666666;
+  --border: #e0e0e0;
+  --accent: #2563eb;
+  --badge-article-bg: #dbeafe;
+  --badge-article-fg: #1d4ed8;
+  --badge-video-bg: #fee2e2;
+  --badge-video-fg: #b91c1c;
+  --badge-website-bg: #d1fae5;
+  --badge-website-fg: #065f46;
+  --badge-tool-bg: #fef3c7;
+  --badge-tool-fg: #92400e;
+  --badge-other-bg: #f3f4f6;
+  --badge-other-fg: #374151;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1e1e1e;
+    --text: #f0f0f0;
+    --text-muted: #999999;
+    --border: #333333;
+    --accent: #60a5fa;
+    --badge-article-bg: #1e3a5f;
+    --badge-article-fg: #93c5fd;
+    --badge-video-bg: #4c1515;
+    --badge-video-fg: #fca5a5;
+    --badge-website-bg: #064e3b;
+    --badge-website-fg: #6ee7b7;
+    --badge-tool-bg: #451a03;
+    --badge-tool-fg: #fcd34d;
+    --badge-other-bg: #1f2937;
+    --badge-other-fg: #d1d5db;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 24px 16px 48px;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.site-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.site-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Site-wide QR code */
+.site-qr-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.site-qr-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.site-qr {
+  display: inline-block;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Link cards */
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.link-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.link-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.link-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.link-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.link-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.link-card-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.link-card-description {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+.link-card-url {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Type badges */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-article { background: var(--badge-article-bg); color: var(--badge-article-fg); }
+.badge-video   { background: var(--badge-video-bg);   color: var(--badge-video-fg); }
+.badge-website { background: var(--badge-website-bg); color: var(--badge-website-fg); }
+.badge-tool    { background: var(--badge-tool-bg);    color: var(--badge-tool-fg); }
+.badge-other   { background: var(--badge-other-bg);   color: var(--badge-other-fg); }
+
+/* Per-link QR code */
+.link-qr {
+  flex-shrink: 0;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Modal */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+
+.modal-badge {
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.modal-description {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.modal-qr {
+  display: inline-block;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 48px 0;
+  font-size: 0.95rem;
+}
+
+/* Responsive: stack QR below card content on small screens */
+@media (max-width: 480px) {
+  .link-card {
+    flex-direction: column;
+  }
+
+  .link-qr {
+    align-self: flex-start;
+  }
+}
